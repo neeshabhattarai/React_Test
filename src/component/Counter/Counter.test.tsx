@@ -2,7 +2,7 @@ import { screen } from "@testing-library/dom";
 import { describe, expect, it } from "vitest";
 import userEvent from "@testing-library/user-event";
 import { render } from "@testing-library/react";
-import CounterProvider from "../ context/CountContextProvider";
+import CounterProvider from "../../ context/CountContextProvider";
 import Counter from "./Counter";
 
 describe("Counter", () => {
