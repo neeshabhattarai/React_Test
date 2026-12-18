@@ -4,8 +4,8 @@ import Counter from "./component/Counter";
 import CounterProvider from "./component/ context/CountContextProvider";
 import ProductList from "./component/Product/ProductList";
 
+const client = new QueryClient();
 function App() {
-  const client = new QueryClient();
   return (
     <QueryClientProvider client={client}>
       <ProductList/>
