@@ -1,18 +1,16 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./App.css";
 import Counter from "./component/Counter";
 import CounterProvider from "./ context/CountContextProvider";
 import ProductList from "./component/Product/ProductList";
 
-const client = new QueryClient();
 function App() {
   return (
-    <QueryClientProvider client={client}>
-      <ProductList/>
+    <>
+      <ProductList />
       <CounterProvider>
         <Counter />
       </CounterProvider>
-    </QueryClientProvider>
+    </>
   );
 }
 
