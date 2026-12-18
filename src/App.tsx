@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import "./App.css";
 import Counter from "./component/Counter";
-import CounterProvider from "./utils/CountContextProvider";
+import CounterProvider from "./component/ context/CountContextProvider";
 import ProductList from "./component/Product/ProductList";
 
 function App() {

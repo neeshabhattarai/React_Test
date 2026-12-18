@@ -1,7 +1,7 @@
-import { UseCounter } from "../../utils/CountContextProvider"
+import { useCounter } from "../ context/useCounter";
 
 const Counter=()=>{
-    const {count,increment,decrement}=UseCounter();
+    const {count,increment,decrement}=useCounter();
 
     return <div>
         <p aria-label="count">{count}</p>

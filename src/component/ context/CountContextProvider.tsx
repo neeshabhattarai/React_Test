@@ -1,7 +1,5 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
-import type { CountContextType } from "../types/CounterType.types";
-
-const CountContext = createContext<CountContextType | null>(null);
+import {  useState, type ReactNode } from "react";
+import { CountContext } from "./CountContext";
 
 const CounterProvider = ({ children }: { children: ReactNode }) => {
   const [count, setCount] = useState(0);
@@ -16,14 +14,6 @@ const CounterProvider = ({ children }: { children: ReactNode }) => {
       {children}
     </CountContext.Provider>
   );
-};
-
-export const UseCounter = () => {
-  const context = useContext(CountContext);
-  if (context==null) {
-    throw new Error("Count Context is null");
-  }
-  return context;
 };
 
 export default CounterProvider;
