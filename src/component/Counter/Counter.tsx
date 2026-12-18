@@ -1,4 +1,4 @@
-import { UseCounter } from "../utils/CountContextProvider"
+import { UseCounter } from "../../utils/CountContextProvider"
 
 const Counter=()=>{
     const {count,increment,decrement}=UseCounter();

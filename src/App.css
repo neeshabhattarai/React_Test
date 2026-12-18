@@ -3,7 +3,7 @@
   padding: 5px 10px;
   border-radius: 5px;
   color: var(--accent);
-  background: var(--accent-bg);
+  /* background: var(--accent-bg); */
   border: 2px solid transparent;
   transition: border-color 0.3s;
   margin-bottom: 24px;
@@ -16,6 +16,7 @@
     outline-offset: 2px;
   }
 }
+
 
 .hero {
   position: relative;
@@ -57,7 +58,6 @@
 }
 
 #center {
-  display: flex;
   flex-direction: column;
   gap: 25px;
   place-content: center;

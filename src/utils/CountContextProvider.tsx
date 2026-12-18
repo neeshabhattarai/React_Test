@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import type { CountContextType } from "../typescript/CounterType.types";
+import type { CountContextType } from "../types/CounterType.types";
 
 const CountContext = createContext<CountContextType | null>(null);
 
