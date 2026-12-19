@@ -1,16 +1,12 @@
+import { RouterProvider } from "react-router";
 import "./App.css";
-import Counter from "./component/Counter";
-import CounterProvider from "./ context/CountContextProvider";
-import ProductList from "./component/Product/ProductList";
+import { route } from "./route";
 
 function App() {
   return (
-    <>
-      <ProductList />
-      <CounterProvider>
-        <Counter />
-      </CounterProvider>
-    </>
+    <div className="bg-gray-200 p-3.5">
+      <RouterProvider router={route}/>
+    </div>
   );
 }
 

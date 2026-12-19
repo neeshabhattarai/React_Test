@@ -10,4 +10,8 @@ export const productService = {
     console.log(response.data);
     return response.data.products;
   },
+  getProductById:async(id:string):Promise<ProductList>=>{
+    const response=await axios.get(`https://dummyjson.com/products/${id}`);
+    return response.data;
+  }
 };
