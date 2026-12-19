@@ -4,3 +4,8 @@ export interface ProductList{
     price:string;
     images:string
 }
+export interface ProductInput {
+    title: string;
+    description: string;
+    price: number;
+  }

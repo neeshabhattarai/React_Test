@@ -7,8 +7,7 @@ export default function NavBar() {
         <div className="pt-2 text-blue-800 font-bold text-2xl">NeoCommerce</div>
       </div>
       <div className="p-2 flex flex-col items-start font-semibold gap-3 text-xl text-gray-600">
-        <Link to={"/"}>Dashboard</Link>
-        <Link to="/Product">Product</Link>
+        <Link to="/">Product</Link>
       </div>
       <div className="align-bottom">
         <div>Logout</div>

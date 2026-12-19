@@ -1,9 +1,9 @@
-import axios from "axios";
-import type { ProductList } from "../types/productType.types";
+import type { ProductInput, ProductList } from "../types/productType.types";
+import { apiClient } from "../api/baseUrl";
 
 export const productService = {
   getProduct: async (): Promise<ProductList[]> => {
-    const response = await axios.get("https://dummyjson.com/products");
+    const response =await apiClient.get("/products");
     if (response.data == null) {
       throw new Error("Product is null");
     }
@@ -11,7 +11,11 @@ export const productService = {
     return response.data.products;
   },
   getProductById:async(id:string):Promise<ProductList>=>{
-    const response=await axios.get(`https://dummyjson.com/products/${id}`);
+    const response=await apiClient.get(`/products/${id}`);
+    return response.data;
+  },
+  addProduct:async(data:ProductInput)=>{
+    const response=await apiClient.post("/products/add",data);
     return response.data;
   }
 };
