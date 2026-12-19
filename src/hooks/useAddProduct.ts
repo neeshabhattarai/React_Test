@@ -1,16 +1,18 @@
-import { useMutation } from "@tanstack/react-query"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { Key } from "../constants/key"
-import type { ProductInput } from "../types/productType.types"
+import type { ProductInput, ProductList } from "../types/productType.types"
 import { productService } from "../service/productService"
-import { client } from "../lib/queryClient"
 
 export const useProductAdd=()=>{
+    const client=useQueryClient();
+
     const mutate=useMutation({
         mutationKey:[Key.product.addProduct],
         mutationFn:(data:ProductInput)=>productService.addProduct(data),
-        onSuccess:async()=>{
-        alert("product added");
-         await client.invalidateQueries({queryKey:[Key.product.getAll]});
+        onSuccess:async(newProduct:ProductList)=>{
+            client.setQueryData([Key.product.getAll],(oldData:ProductList[]| undefined)=>{
+                return [...(oldData??[]),newProduct]
+            })
         }
     })
     return mutate;   

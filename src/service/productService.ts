@@ -17,5 +17,13 @@ export const productService = {
   addProduct:async(data:ProductInput)=>{
     const response=await apiClient.post("/products/add",data);
     return response.data;
+  },
+  deleteProduct:async(id:string)=>{
+    const response=await apiClient.delete(`/products/delete/${id}`);
+    return response.data;
+  },
+  updateProduct:async(id:string,product:ProductInput)=>{
+   const response= await apiClient.patch(`/products/update/${id}`,product);
+   return response.data;
   }
 };

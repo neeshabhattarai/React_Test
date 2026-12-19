@@ -5,8 +5,9 @@ import { Key } from "../constants/key";
 
 export const useProductList = () => {
   const query = useQuery<ProductList[]>({
-    queryKey: [Key.product],
+    queryKey: [Key.product.getAll],
     queryFn: productService.getProduct,
+    staleTime:60*5*1000
   });
   return query;
 };
