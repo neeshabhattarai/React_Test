@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import type { ProductInput } from "../../../types/productType.types";
-import { useProductController } from "../../../hooks/productListController";
+import { useProductController } from "../../../hooks/useProductListController";
 
 export default function AddProduct() {
   const { handleAdd } = useProductController();
@@ -30,7 +30,7 @@ export default function AddProduct() {
       <div>
         <label>Description</label>
         <textarea
-          {...register("description")}
+          {...register("images")}
           placeholder="Enter description"
           className="w-full border rounded-lg p-2"
         />
@@ -40,7 +40,7 @@ export default function AddProduct() {
         <label>Price</label>
         <input
           type="number"
-          {...register("price", { valueAsNumber: true })}
+          {...register("price")}
           placeholder="Enter price"
           className="w-full border rounded-lg p-2"
         />

@@ -1,9 +1,11 @@
 import { useNavigate } from "react-router";
 import { useProductList } from "../../../hooks/useProductList";
 import ProductCard from "../../../utils/ProductCard";
+import { useProductController } from "../../../hooks/useProductListController";
 
 const ProductList = () => {
   const { isPending, data, isError, error } = useProductList();
+  const {handleDelete}=useProductController();
   const navigate=useNavigate();
   if (isPending) {
     return <h1>loading...</h1>;
@@ -33,7 +35,7 @@ const ProductList = () => {
       <div className=" grid grid-cols-3 gap-10 flex-wrap bg-white p-4 ">
         {data &&
           data.map((product) => {
-            return <ProductCard product={product}  />;
+            return <ProductCard product={product} handleDelete={handleDelete}  />;
           })}
       </div>
     </div>

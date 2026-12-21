@@ -6,6 +6,6 @@ export interface ProductList{
 }
 export interface ProductInput {
     title: string;
-    description: string;
-    price: number;
+    price: string;
+    images:string
   }
